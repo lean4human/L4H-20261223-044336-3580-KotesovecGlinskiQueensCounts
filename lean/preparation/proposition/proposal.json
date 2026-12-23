@@ -1,0 +1,159 @@
+{
+  "clauses": [
+    {
+      "excerpt": "hexagonal board",
+      "id": "plane",
+      "lean_fragment": "p.1 + p.2.1 + p.2.2 = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "edge-length n",
+      "id": "side",
+      "lean_fragment": "p.1.natAbs < n ∧ p.2.1.natAbs < n ∧ p.2.2.natAbs < n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2*n-1",
+      "id": "size",
+      "lean_fragment": "s.card = 2 * n - 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "on a hexagonal board",
+      "id": "cells",
+      "lean_fragment": "∀ p ∈ s, glinskiInside n p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "nonattacking queens",
+      "id": "pair",
+      "lean_fragment": "∀ p ∈ s, ∀ q ∈ s, p ≠ q → glinskiSeparate p q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Glinski's hexagonal chess",
+      "id": "rook",
+      "lean_fragment": "p.1 ≠ q.1 ∧ p.2.1 ≠ q.2.1 ∧ p.2.2 ≠ q.2.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Glinski's hexagonal chess",
+      "id": "first",
+      "lean_fragment": "p.1 - p.2.1 ≠ q.1 - q.2.1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Glinski's hexagonal chess",
+      "id": "second",
+      "lean_fragment": "p.2.1 - p.2.2 ≠ q.2.1 - q.2.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Glinski's hexagonal chess",
+      "id": "third",
+      "lean_fragment": "p.2.2 - p.1 ≠ q.2.2 - q.1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for n >= 12",
+      "id": "threshold",
+      "lean_fragment": "12 ≤ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n) > 0",
+      "id": "positive",
+      "lean_fragment": "∃ s : Finset GlinskiCell, glinskiQueens n s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Number of ways",
+      "id": "counts",
+      "lean_fragment": "Nat.card {s : Finset GlinskiCell // glinskiQueens n s}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "%O A309746 1,4",
+      "id": "offset",
+      "lean_fragment": "List.ofFn fun i : Fin 15 => glinskiCount (i.val + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1,0,0,2,0,0,0,6,0,36,0,72,332,1596,6972",
+      "id": "terms",
+      "lean_fragment": "[1,0,0,2,0,0,0,6,0,36,0,72,332,1596,6972]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Proved for n <= 20.",
+      "id": "end",
+      "lean_fragment": "12 ≤ n → n ≤ 20",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-4856739bba26d1ef3cad459c25d4b540dedd20e5",
+  "reading": {
+    "en": {
+      "contribution": "The counts distinguish placements from symmetry classes. The existence examples extend five sizes beyond the last exact count in the entry.",
+      "credit": "Vaclav Kotesovec supplied the counts and examples in OEIS A309746. He added the fifteenth count on August 28, 2019 and recorded existence through side twenty on September 6, 2019.",
+      "motivation": "Why does side four have two placements when there is just one symmetry class?",
+      "statement": "Take a regular hexagonal board with $n$ cells on each side. Use integer triples $(x,y,z)$ with\n$$x+y+z=0,\\qquad \\max(|x|,|y|,|z|)<n.$$\nIn Gliński’s chess a queen moves along the three rook axes or the three bishop axes. Thus a set of cells is nonattacking if, for each of\n$$x,\\quad y,\\quad z,\\quad x-y,\\quad y-z,\\quad z-x,$$\nthe values of that expression on the occupied cells are pairwise distinct.\n\nLet $a(n)$ count the sets of $2n-1$ such cells. Count different sets separately, even when a rotation or reflection takes one to the other.\n\nThe first fifteen counts, in order, are\n\n$$(a(1),\\ldots,a(15))=(1,0,0,2,0,0,0,6,0,36,0,72,332,1596,6972).$$\n\nFor each $12\\le n\\le20$ there is at least one such placement.",
+      "title": "Counts and examples of nonattacking queens on Gliński’s hexagonal board"
+    },
+    "zh": {
+      "contribution": "数表区分了摆法数与对称类数。原表只列到边长十五，图示还给出了边长十六到二十的摆法。",
+      "credit": "Vaclav Kotesovec 在 OEIS A309746 中给出数表与图例。他于 2019 年 8 月 28 日补上第十五项，并于同年 9 月 6 日记录了边长至二十的存在性结果。",
+      "motivation": "边长为四时，为什么只有一个对称类却有两种摆法？",
+      "statement": "取一个每边有 $n$ 格的正六边形棋盘。用整数三元组 $(x,y,z)$ 表示格子，要求\n$$x+y+z=0,\\qquad \\max(|x|,|y|,|z|)<n.$$\n在 Gliński 六角国际象棋中，皇后可以沿车的三种轴线或象的三种轴线行走。因此，皇后互不攻击的条件是下面六个式子中的每一个，在所有占用格上的取值都两两不同。\n$$x,\\quad y,\\quad z,\\quad x-y,\\quad y-z,\\quad z-x.$$\n\n令 $a(n)$ 为满足条件且恰好放置 $2n-1$ 个皇后的摆法数。只看占用的格子集合。两个不同的集合即使可以通过旋转或反射相互得到，也分别计数。\n\n前十五项计数依次为\n\n$$(a(1),\\ldots,a(15))=(1,0,0,2,0,0,0,6,0,36,0,72,332,1596,6972).$$\n\n对每个 $12\\le n\\le20$，都存在至少一种这样的摆法。",
+      "title": "Gliński 六角棋盘上互不攻击的皇后摆法数与已知实例"
+    }
+  },
+  "repository": "lean4human/L4H-20261223-044336-3580-KotesovecGlinskiQueensCounts",
+  "review_scope": {
+    "boundary_cases": "List position zero corresponds to side one. Existence for twelve through twenty is separate from the list and includes both endpoints. It makes no claim of positivity at all smaller sizes.",
+    "correspondence": {
+      "conclusion": "The fifteen counts equal the source list and a placement exists at every side from twelve through twenty.",
+      "correspondence": "On the plane of triples with sum zero, a fixed coordinate gives a rook line. A fixed difference of two coordinates gives a bishop line. The strict bound on absolute values gives a central row of length twice the side minus one. A placement is an unordered finite set, without a quotient by board symmetries. List position zero corresponds to side one. Existence for twelve through twenty is separate from the list and includes both endpoints. It makes no claim of positivity at all smaller sizes.",
+      "definitions": "The side length $n$ is a positive integer. Each queen occupies a distinct cell and the board contains no other pieces.",
+      "hypotheses": "The listed positive side lengths and the stated finite existence interval.",
+      "reviewer": "site-review-TxiNcqauUgFCSHm0zUz9d3p230bhFOGFR5IVNcgAqqg",
+      "scope": "List position zero corresponds to side one. Existence for twelve through twenty is separate from the list and includes both endpoints. It makes no claim of positivity at all smaller sizes.",
+      "source_statement": "Take a regular hexagonal board with $n$ cells on each side. Use integer triples $(x,y,z)$ with\n$$x+y+z=0,\\qquad \\max(|x|,|y|,|z|)<n.$$\nIn Gliński’s chess a queen moves along the three rook axes or the three bishop axes. Thus a set of cells is nonattacking if, for each of\n$$x,\\quad y,\\quad z,\\quad x-y,\\quad y-z,\\quad z-x,$$\nthe values of that expression on the occupied cells are pairwise distinct.\n\nLet $a(n)$ count the sets of $2n-1$ such cells. Count different sets separately, even when a rotation or reflection takes one to the other.\n\nThe first fifteen counts, in order, are\n\n$$(a(1),\\ldots,a(15))=(1,0,0,2,0,0,0,6,0,36,0,72,332,1596,6972).$$\n\nFor each $12\\le n\\le20$ there is at least one such placement."
+    },
+    "dependencies": "Integer coordinates, finite sets, natural cardinalities and finite lists.",
+    "domains": "The side length $n$ is a positive integer. Each queen occupies a distinct cell and the board contains no other pieces.",
+    "nonvacuity": "The single central cell is available at every positive side length. The linked diagrams include an explicit placement of twenty-three queens at side twelve.",
+    "preparer": "site-publication-4856739bba26d1ef3cad459c25d4b540dedd20e5",
+    "reviewer": "site-review-TxiNcqauUgFCSHm0zUz9d3p230bhFOGFR5IVNcgAqqg",
+    "source_sha256": "80b764542c16361c9168ef39c85bddccf13a122b43a35b61e2ddad067c954fec",
+    "target_digest": "05f1d492d454fb2c1c060993069248759be28f5a803cf094e9578bbe79709643"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Vaclav Kotesovec"
+    ],
+    "locator": "OEIS A309746, revision 16, lines 2 to 4, 6 to 7 and 11 to 13, fifteen counts and existence through side length twenty",
+    "path": "README.md",
+    "prior_credit": "Vaclav Kotesovec supplied the counts and examples in OEIS A309746. He added the fifteenth count on August 28, 2019 and recorded existence through side twenty on September 6, 2019.",
+    "revision": "4856739bba26d1ef3cad459c25d4b540dedd20e5",
+    "sha256": "80b764542c16361c9168ef39c85bddccf13a122b43a35b61e2ddad067c954fec"
+  },
+  "source_digest": "80b764542c16361c9168ef39c85bddccf13a122b43a35b61e2ddad067c954fec",
+  "sources": {
+    "README.md": {
+      "sha256": "80b764542c16361c9168ef39c85bddccf13a122b43a35b61e2ddad067c954fec"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Finset.Card\nimport Mathlib.SetTheory.Cardinal.Finite\n\nabbrev GlinskiCell := ℤ × ℤ × ℤ\n\ndef glinskiInside (n : ℕ) (p : GlinskiCell) : Prop :=\n  p.1 + p.2.1 + p.2.2 = 0 ∧\n  p.1.natAbs < n ∧ p.2.1.natAbs < n ∧ p.2.2.natAbs < n\n\ndef glinskiSeparate (p q : GlinskiCell) : Prop :=\n  p.1 ≠ q.1 ∧ p.2.1 ≠ q.2.1 ∧ p.2.2 ≠ q.2.2 ∧\n  p.1 - p.2.1 ≠ q.1 - q.2.1 ∧\n  p.2.1 - p.2.2 ≠ q.2.1 - q.2.2 ∧\n  p.2.2 - p.1 ≠ q.2.2 - q.1\n\ndef glinskiQueens (n : ℕ) (s : Finset GlinskiCell) : Prop :=\n  s.card = 2 * n - 1 ∧\n  (∀ p ∈ s, glinskiInside n p) ∧\n  ∀ p ∈ s, ∀ q ∈ s, p ≠ q → glinskiSeparate p q\n\nnoncomputable def glinskiCount (n : ℕ) : ℕ :=\n  Nat.card {s : Finset GlinskiCell // glinskiQueens n s}\n\ndef wishpool_target_prop : Prop :=\n  (List.ofFn fun i : Fin 15 => glinskiCount (i.val + 1)) =\n    [1,0,0,2,0,0,0,6,0,36,0,72,332,1596,6972] ∧\n  ∀ n : ℕ, 12 ≤ n → n ≤ 20 → ∃ s : Finset GlinskiCell, glinskiQueens n s\n",
+    "state": "preparing",
+    "target_digest": "05f1d492d454fb2c1c060993069248759be28f5a803cf094e9578bbe79709643"
+  },
+  "target_id": "proposition"
+}

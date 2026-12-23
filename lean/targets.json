@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "05f1d492d454fb2c1c060993069248759be28f5a803cf094e9578bbe79709643",
-      "source": {
-        "revision": "4856739bba26d1ef3cad459c25d4b540dedd20e5",
-        "path": "README.md",
-        "sha256": "80b764542c16361c9168ef39c85bddccf13a122b43a35b61e2ddad067c954fec",
-        "authors": [
-          "Vaclav Kotesovec"
-        ],
-        "locator": "OEIS A309746, revision 16, lines 2 to 4, 6 to 7 and 11 to 13, fifteen counts and existence through side length twenty",
-        "prior_credit": "Vaclav Kotesovec supplied the counts and examples in OEIS A309746. He added the fifteenth count on August 28, 2019 and recorded existence through side twenty on September 6, 2019."
-      },
       "reading": {
         "en": {
           "statement": "Take a regular hexagonal board with $n$ cells on each side. Use integer triples $(x,y,z)$ with\n$$x+y+z=0,\\qquad \\max(|x|,|y|,|z|)<n.$$\nIn Gliński’s chess a queen moves along the three rook axes or the three bishop axes. Thus a set of cells is nonattacking if, for each of\n$$x,\\quad y,\\quad z,\\quad x-y,\\quad y-z,\\quad z-x,$$\nthe values of that expression on the occupied cells are pairwise distinct.\n\nLet $a(n)$ count the sets of $2n-1$ such cells. Count different sets separately, even when a rotation or reflection takes one to the other.\n\nThe first fifteen counts, in order, are\n\n$$(a(1),\\ldots,a(15))=(1,0,0,2,0,0,0,6,0,36,0,72,332,1596,6972).$$\n\nFor each $12\\le n\\le20$ there is at least one such placement.",
@@ -35,7 +23,43 @@
           "title": "Gliński 六角棋盘上互不攻击的皇后摆法数与已知实例",
           "value": "数表区分了摆法数与对称类数。原表只列到边长十五，图示还给出了边长十六到二十的摆法。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "List position zero corresponds to side one. Existence for twelve through twenty is separate from the list and includes both endpoints. It makes no claim of positivity at all smaller sizes.",
+        "correspondence": {
+          "conclusion": "The fifteen counts equal the source list and a placement exists at every side from twelve through twenty.",
+          "correspondence": "On the plane of triples with sum zero, a fixed coordinate gives a rook line. A fixed difference of two coordinates gives a bishop line. The strict bound on absolute values gives a central row of length twice the side minus one. A placement is an unordered finite set, without a quotient by board symmetries. List position zero corresponds to side one. Existence for twelve through twenty is separate from the list and includes both endpoints. It makes no claim of positivity at all smaller sizes.",
+          "definitions": "The side length $n$ is a positive integer. Each queen occupies a distinct cell and the board contains no other pieces.",
+          "hypotheses": "The listed positive side lengths and the stated finite existence interval.",
+          "reviewer": "site-review-TxiNcqauUgFCSHm0zUz9d3p230bhFOGFR5IVNcgAqqg",
+          "scope": "List position zero corresponds to side one. Existence for twelve through twenty is separate from the list and includes both endpoints. It makes no claim of positivity at all smaller sizes.",
+          "source_statement": "Take a regular hexagonal board with $n$ cells on each side. Use integer triples $(x,y,z)$ with\n$$x+y+z=0,\\qquad \\max(|x|,|y|,|z|)<n.$$\nIn Gliński’s chess a queen moves along the three rook axes or the three bishop axes. Thus a set of cells is nonattacking if, for each of\n$$x,\\quad y,\\quad z,\\quad x-y,\\quad y-z,\\quad z-x,$$\nthe values of that expression on the occupied cells are pairwise distinct.\n\nLet $a(n)$ count the sets of $2n-1$ such cells. Count different sets separately, even when a rotation or reflection takes one to the other.\n\nThe first fifteen counts, in order, are\n\n$$(a(1),\\ldots,a(15))=(1,0,0,2,0,0,0,6,0,36,0,72,332,1596,6972).$$\n\nFor each $12\\le n\\le20$ there is at least one such placement."
+        },
+        "dependencies": "Integer coordinates, finite sets, natural cardinalities and finite lists.",
+        "domains": "The side length $n$ is a positive integer. Each queen occupies a distinct cell and the board contains no other pieces.",
+        "evidence": {
+          "audit_sha256": "d06b429749402010a10542ece2819282414b430fb7ef5b76061beda8a5e51075",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f24627c24f51ec16496549ef11541914f7263176adca4d9324175f98652f77f6"
+        },
+        "nonvacuity": "The single central cell is available at every positive side length. The linked diagrams include an explicit placement of twenty-three queens at side twelve.",
+        "preparer": "site-publication-4856739bba26d1ef3cad459c25d4b540dedd20e5",
+        "reviewer": "site-review-TxiNcqauUgFCSHm0zUz9d3p230bhFOGFR5IVNcgAqqg",
+        "source_sha256": "80b764542c16361c9168ef39c85bddccf13a122b43a35b61e2ddad067c954fec",
+        "target_digest": "05f1d492d454fb2c1c060993069248759be28f5a803cf094e9578bbe79709643"
+      },
+      "source": {
+        "authors": [
+          "Vaclav Kotesovec"
+        ],
+        "locator": "OEIS A309746, revision 16, lines 2 to 4, 6 to 7 and 11 to 13, fifteen counts and existence through side length twenty",
+        "path": "README.md",
+        "prior_credit": "Vaclav Kotesovec supplied the counts and examples in OEIS A309746. He added the fifteenth count on August 28, 2019 and recorded existence through side twenty on September 6, 2019.",
+        "revision": "4856739bba26d1ef3cad459c25d4b540dedd20e5",
+        "sha256": "80b764542c16361c9168ef39c85bddccf13a122b43a35b61e2ddad067c954fec"
+      },
+      "state": "ready",
+      "target_digest": "05f1d492d454fb2c1c060993069248759be28f5a803cf094e9578bbe79709643"
     }
   }
 }
