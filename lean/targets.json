@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261223-044336-3580-KotesovecGlinskiQueensCounts",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "05f1d492d454fb2c1c060993069248759be28f5a803cf094e9578bbe79709643",
+      "source": {
+        "revision": "4856739bba26d1ef3cad459c25d4b540dedd20e5",
+        "path": "README.md",
+        "sha256": "80b764542c16361c9168ef39c85bddccf13a122b43a35b61e2ddad067c954fec",
+        "authors": [
+          "Vaclav Kotesovec"
+        ],
+        "locator": "OEIS A309746, revision 16, lines 2 to 4, 6 to 7 and 11 to 13, fifteen counts and existence through side length twenty",
+        "prior_credit": "Vaclav Kotesovec supplied the counts and examples in OEIS A309746. He added the fifteenth count on August 28, 2019 and recorded existence through side twenty on September 6, 2019."
+      },
+      "reading": {
+        "en": {
+          "statement": "Take a regular hexagonal board with $n$ cells on each side. Use integer triples $(x,y,z)$ with\n$$x+y+z=0,\\qquad \\max(|x|,|y|,|z|)<n.$$\nIn Gliński’s chess a queen moves along the three rook axes or the three bishop axes. Thus a set of cells is nonattacking if, for each of\n$$x,\\quad y,\\quad z,\\quad x-y,\\quad y-z,\\quad z-x,$$\nthe values of that expression on the occupied cells are pairwise distinct.\n\nLet $a(n)$ count the sets of $2n-1$ such cells. Count different sets separately, even when a rotation or reflection takes one to the other.\n\nThe first fifteen counts, in order, are\n\n$$(a(1),\\ldots,a(15))=(1,0,0,2,0,0,0,6,0,36,0,72,332,1596,6972).$$\n\nFor each $12\\le n\\le20$ there is at least one such placement.",
+          "title": "Counts and examples of nonattacking queens on Gliński’s hexagonal board",
+          "value": "The counts distinguish placements from symmetry classes. The existence examples extend five sizes beyond the last exact count in the entry."
+        },
+        "zh": {
+          "statement": "取一个每边有 $n$ 格的正六边形棋盘。用整数三元组 $(x,y,z)$ 表示格子，要求\n$$x+y+z=0,\\qquad \\max(|x|,|y|,|z|)<n.$$\n在 Gliński 六角国际象棋中，皇后可以沿车的三种轴线或象的三种轴线行走。因此，皇后互不攻击的条件是下面六个式子中的每一个，在所有占用格上的取值都两两不同。\n$$x,\\quad y,\\quad z,\\quad x-y,\\quad y-z,\\quad z-x.$$\n\n令 $a(n)$ 为满足条件且恰好放置 $2n-1$ 个皇后的摆法数。只看占用的格子集合。两个不同的集合即使可以通过旋转或反射相互得到，也分别计数。\n\n前十五项计数依次为\n\n$$(a(1),\\ldots,a(15))=(1,0,0,2,0,0,0,6,0,36,0,72,332,1596,6972).$$\n\n对每个 $12\\le n\\le20$，都存在至少一种这样的摆法。",
+          "title": "Gliński 六角棋盘上互不攻击的皇后摆法数与已知实例",
+          "value": "数表区分了摆法数与对称类数。原表只列到边长十五，图示还给出了边长十六到二十的摆法。"
+        }
+      }
+    }
+  }
 }
